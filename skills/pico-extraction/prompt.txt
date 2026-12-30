@@ -1,0 +1,22 @@
+Build a PICO extraction table for: [QUESTION]
+
+Use the Consensus tools. Work in this order:
+
+1. SCOPE
+Ask whether I already have papers (DOIs, Consensus links, a Library collection) or want you to find them. Default to human studies, and to RCTs plus meta-analyses if the question is about an intervention. Start with 5 to 10 papers. Wait for me to confirm.
+
+2. PAPERS
+If I named a collection, list collections, then list papers in that collection.
+If I gave DOIs or paper ids, use those.
+If you need to find papers, use one Thread if you have it, otherwise search with the matching filters. Show the candidates and wait for me to confirm the set.
+
+3. COLUMNS
+List extraction presets. Default columns: population, intervention, comparison, outcome_measured, sample_size, year, study_type. Add a custom column only if I ask for a field the presets do not cover. Wait for me to confirm.
+
+4. TABLE
+Create the extraction table, send me the Consensus link, and poll get_extraction every 5 seconds until it is complete. Do not create a second table for the same papers while the first is running.
+
+5. SUMMARY
+For each paper, show every column value or the cell status, plus the first grounding quote for each answered question. Then list patterns that the completed cells actually support, missing data, and an audit log.
+
+Do not fill a blank or not_found cell from your own reading. Extraction tools need a signed-in personal Consensus account.

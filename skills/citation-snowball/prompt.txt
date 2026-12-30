@@ -1,0 +1,28 @@
+Snowball citations from these seed papers: [TITLES, DOIs, OR CONSENSUS URLS]
+
+Use the Consensus tools. Work in this order:
+
+1. SEEDS
+If I gave titles, search each title and take the matching paper id. If I gave only a topic, search once, show the top papers, and ask which 1 to 5 seeds to use. Wait for me to confirm the seeds.
+
+2. DEPTH
+Ask whether I want one hop (references and citations of the seeds) or two hops. Default to one hop. Wait for me to confirm.
+
+3. HOPS
+If get_citations and get_references are available, call each once with all seed ids (up to 20). Wait 1 second between calls. For two hops, step out only from up to 5 hop-1 papers that several seeds share or that are highly cited.
+
+If those tools are missing but create_thread and get_thread are available, start ONE Thread with skill citation-snowballing. Use effort high, or max only if I asked for a deep crawl. If high is refused, use standard and tell me. Send the Consensus link, then poll get_thread until idle.
+
+If only search is available, stop and say a citation snowball needs citation tools or a Thread.
+
+4. MAP
+Write:
+- Seeds
+- Backward hop (papers the seeds cite)
+- Forward hop (papers that cite the seeds)
+- Second hop, if run
+- Papers whose Consensus takeaway disputes or qualifies a seed
+- Gaps
+- Audit log: tool calls, unique papers, papers kept
+
+Only include papers Consensus returned in this session. Keep every Consensus link.

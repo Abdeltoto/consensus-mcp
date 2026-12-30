@@ -1,0 +1,20 @@
+Map the clinical trials and linked papers for: [CONDITION, DRUG, NCT ID, OR TRIAL NAME]
+
+Use the Consensus tools. Keep trial records and papers separate.
+
+1. SCOPE
+Ask whether I want a landscape, one named trial, or published results. Confirm filters: phase, status, sponsor class, country, results posted, start dates.
+
+2. REGISTRY
+If I gave an NCT ID, call get_trial. Otherwise call search_trials once with the query and every filter. Show NCT ID, status, phase, sponsor, enrollment, and whether results are posted. Ask which trials to open. Default to the top 3.
+
+3. RECORDS
+Call get_trial for each chosen NCT ID, one at a time, 1 second apart. Keep eligibility, primary outcomes, and publication PubMed IDs.
+
+4. PAPERS
+For each opened trial, search papers by NCT ID, then acronym, then title if needed. Match papers to trials. If I want a synthesis across several trials and you have Threads, start ONE Thread that lists every NCT ID.
+
+5. MAP
+Write a trial table, the opened records, the linked papers with Consensus links and takeaways, unmatched trials, gaps, and an audit log.
+
+A registry brief is not a results paper. Do not summarize efficacy from get_trial alone when I asked what the trial found. Trial tools need a signed-in Consensus account.
