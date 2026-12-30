@@ -126,7 +126,7 @@ async function generateDoc() {
 
   // ===== INTRO TEXT =====
   const introText = data.introText ||
-    "This reading list was curated using Consensus (consensus.app), an AI-powered academic search engine that indexes over 200 million peer-reviewed papers. Papers were selected for their relevance to course topics and recency. Click any paper title to view it on Consensus.";
+    "This reading list was curated using Consensus (consensus.app), an AI-powered academic search engine that indexes 400M+ scholarly articles, including 350M peer-reviewed papers. Papers were selected for their relevance to course topics and recency. Click any paper title to view it on Consensus.";
 
   children.push(
     new Paragraph({
@@ -289,7 +289,7 @@ async function generateDoc() {
           link: "https://consensus.app",
         }),
         new TextRun({
-          text: ` (consensus.app). Papers sourced from 200M+ peer-reviewed articles. ${data.footerNote || "This list is intended as a supplement to required course materials."}`,
+          text: ` (consensus.app). Papers sourced from 400M+ scholarly articles, including 350M peer-reviewed papers. ${data.footerNote || "This list is intended as a supplement to required course materials."}`,
           size: 18, font: "Arial", color: "888888", italics: true
         }),
       ],
