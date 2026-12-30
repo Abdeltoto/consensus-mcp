@@ -21,7 +21,7 @@ https://mcp.consensus.app/mcp
 
 - **One index for all of science.** Biomedical, clinical, psychology, computer science, economics, materials and every other field. The index includes all of PubMed and is updated weekly.
 - **Semantic search, not keyword matching.** Results are ranked by how well they answer the question, so "does creatine help memory in older adults" works as written. No Boolean strings or MeSH terms needed.
-- **Evidence-quality filters.** Limit results to RCTs, meta-analyses or systematic reviews (19 study types), human or controlled studies, a minimum sample size, top-quartile journals (SJR), recent years, clinical guidelines, or Medical mode (about 8M papers from the top 1,000 medical journals).
+- **Evidence-quality filters.** Limit results to RCTs, meta-analyses or systematic reviews (21 study types), human or controlled studies, a minimum sample size, top-quartile journals (SJR), recent years, clinical guidelines, or Medical mode (about 8M papers from the top 1,000 medical journals).
 - **Full text, not just abstracts.** Licensed full text from publisher partners plus open-access full text. On paid plans, results can include the passages that answer your query.
 - **A research agent when one search isn't enough.** Threads hand a question to the Consensus research agent, which searches, reads papers and writes a cited answer you can follow up on.
 - **Safe for enterprise and pharma.** SOC 2 Type II. Customer data is not used to train AI models, no personal data is stored from MCP requests, and enterprise agreements can include zero data retention. See [Security and data handling](https://docs.consensus.app/enterprise/security).
@@ -137,18 +137,35 @@ Running agents behind an AI gateway? There are setup guides for [LiteLLM, Portke
 
 ## Tools
 
-The server has 16 tools. Your assistant picks the right one for the question.
+The server has 27 tools in seven categories. Your assistant picks the right one for the question.
+
+### Search (1 tool)
 
 | Tool | What it does |
 |------|--------------|
 | [`search`](https://docs.consensus.app/mcp-tools/search) | Find ranked papers for a query in one call. Works without an account. |
+
+### Threads (4 tools)
+
+| Tool | What it does |
+|------|--------------|
 | [`create_thread`](https://docs.consensus.app/mcp-tools/create-thread) | Hand a research question to the Consensus research agent. |
 | [`get_thread`](https://docs.consensus.app/mcp-tools/get-thread) | Poll a Thread and read the agent's cited answer. |
 | [`add_to_thread`](https://docs.consensus.app/mcp-tools/add-to-thread) | Ask a follow-up in an existing Thread. |
 | [`find_threads`](https://docs.consensus.app/mcp-tools/find-threads) | List your Threads and find an earlier one. |
-| [`get_full_text`](https://docs.consensus.app/mcp-tools/get-full-text) | Read the complete text of open-access papers. Paid plans. |
+
+### Papers (3 tools)
+
+| Tool | What it does |
+|------|--------------|
+| [`get_full_text`](https://docs.consensus.app/mcp-tools/get-full-text) | Read the complete text of open-access papers, or only the passages that match a query. Paid plans. |
 | [`get_citations`](https://docs.consensus.app/mcp-tools/get-citations) | Find the papers that cite up to 20 seed papers. Paid plans. |
 | [`get_references`](https://docs.consensus.app/mcp-tools/get-references) | Find the papers that up to 20 seed papers cite. Paid plans. |
+
+### Library (7 tools)
+
+| Tool | What it does |
+|------|--------------|
 | [`list_collections`](https://docs.consensus.app/mcp-tools/list-collections) | List your Library collections and the ones shared with you. |
 | [`list_papers_in_collection`](https://docs.consensus.app/mcp-tools/list-papers-in-collection) | Browse, search and sort the papers in a collection. |
 | [`create_collection`](https://docs.consensus.app/mcp-tools/create-collection) | Create a collection or subcollection. |
@@ -156,13 +173,39 @@ The server has 16 tools. Your assistant picks the right one for the question.
 | [`add_papers_to_collection`](https://docs.consensus.app/mcp-tools/add-papers-to-collection) | Save papers to a collection by paper ID or DOI. |
 | [`remove_papers_from_collection`](https://docs.consensus.app/mcp-tools/remove-papers-from-collection) | Remove papers from a collection. |
 | [`delete_collection`](https://docs.consensus.app/mcp-tools/delete-collection) | Permanently delete a collection and its subcollections. |
-| `get_usage` | Check how much of your plan's usage is left and when it resets. |
+
+### Extractions (8 tools)
+
+| Tool | What it does |
+|------|--------------|
+| [`create_extraction`](https://docs.consensus.app/mcp-tools/create-extraction) | Create an extraction table from paper IDs, DOIs or Library collections, with 1 to 20 question columns. |
+| [`get_extraction`](https://docs.consensus.app/mcp-tools/get-extraction) | Poll an extraction table and read its answers and grounding quotes. |
+| [`list_extractions`](https://docs.consensus.app/mcp-tools/list-extractions) | List and search extraction tables in your account. |
+| [`list_extraction_presets`](https://docs.consensus.app/mcp-tools/list-extraction-presets) | List ready-made question and metadata columns for extraction tables. |
+| [`add_extraction_papers`](https://docs.consensus.app/mcp-tools/add-extraction-papers) | Add papers to an existing extraction table and read its columns over them. |
+| [`add_extraction_columns`](https://docs.consensus.app/mcp-tools/add-extraction-columns) | Add question columns to an existing extraction table. |
+| [`rerun_extraction`](https://docs.consensus.app/mcp-tools/rerun-extraction) | Re-read failed or unread cells in an extraction table. |
+| [`delete_extraction`](https://docs.consensus.app/mcp-tools/delete-extraction) | Permanently delete an extraction table, with name confirmation. |
+
+### Clinical trials (2 tools)
+
+| Tool | What it does |
+|------|--------------|
+| [`search_trials`](https://docs.consensus.app/mcp-tools/search-trials) | Search clinical trials by query, NCT ID, acronym and filters such as phase and status. |
+| [`get_trial`](https://docs.consensus.app/mcp-tools/get-trial) | Read one clinical trial whole by NCT ID. Free. |
+
+### Account (2 tools)
+
+| Tool | What it does |
+|------|--------------|
+| [`get_usage`](https://docs.consensus.app/mcp-tools/get-usage) | Check how much of your plan's usage is left and when it resets. |
+| [`feedback`](https://docs.consensus.app/mcp-tools/feedback) | Send feedback about Consensus to the Consensus team. |
 
 Full reference: [MCP tools and capabilities](https://docs.consensus.app/mcp-tools/overview).
 
-`search` returns title, authors, journal, year, DOI, citation count, study type, sample size, a key takeaway and a link to the paper. Its filters cover publication date, study design (RCT, meta-analysis, systematic review, cohort study and more), human and controlled studies, minimum sample size, journal quality (SJR quartile), minimum citations, open access, preprints, clinical guidelines, Medical mode, academic field and country of study.
+`search` returns title, authors, journal, year, DOI, citation count, study type, sample size, a key takeaway and a link to the paper. Its filters cover publication date, study design (RCT, meta-analysis, systematic review, cohort study and 17 more), human and controlled studies, minimum sample size, journal quality (SJR quartile), minimum citations, open access, preprints, clinical guidelines, Medical mode, academic field and country of study.
 
-The Thread tools need a Consensus account or an API key. The Library tools need a signed-in account or a personal API key, and are free on every plan. See [when to use search and when to start a Thread](https://docs.consensus.app/mcp-tools/quickstart).
+The Thread tools need a Consensus account or an API key. The Library and extraction tools need a signed-in account or a personal API key. Library tools are free on every plan. Extraction question cells count toward usage; polling, listing and deleting a table are free. Clinical trial tools need a signed-in account or an API key: `search_trials` counts toward usage, and `get_trial` is free. See [when to use search and when to start a Thread](https://docs.consensus.app/mcp-tools/quickstart).
 
 ## Skills
 
