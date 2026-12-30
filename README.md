@@ -131,7 +131,7 @@ Any client that supports remote MCP servers (Streamable HTTP) works. Point it at
 Authorization: Bearer YOUR_API_KEY
 ```
 
-Connecting from your own Python code? See the [Python MCP client example](examples/python_client.py).
+Connecting from your own Python code? See the [Python MCP client example](examples/python_client.py) and the [workflow beyond search](examples/python_workflow.py).
 
 Running agents behind an AI gateway? There are setup guides for [LiteLLM, Portkey, Cloudflare, AWS AgentCore, Azure API Management and more](https://docs.consensus.app/enterprise/gateways/overview).
 
